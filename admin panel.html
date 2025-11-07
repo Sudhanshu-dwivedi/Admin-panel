@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <link rel="stylesheet" href="styles.css"> 
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/heroicons@2.1.3/24/outline/index.js"></script>
+</head>
+<body class="bg-slate-100 flex">
+
+    <!-- Sidebar Navigation -->
+    <aside class="w-64 bg-white shadow-lg h-screen fixed top-0 left-0 flex flex-col z-10">
+        <div class="flex items-center justify-center h-20 shadow-md p-4 space-x-2">
+            <img src="png1.jpeg" alt="Collision Catcher Logo" class="h-10 w-10 rounded-lg">
+            <span class="text-xl font-bold text-slate-800">Collision<span class="text-blue-600">Catcher</span></span>
+        </div>
+        <nav class="flex-1 overflow-y-auto mt-4">
+            <ul class="flex flex-col py-4 space-y-1">
+                <li>
+                    <a href="#" id="nav-dashboard" class="nav-link flex items-center text-base py-3 px-6 text-white bg-blue-600 font-medium">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3v11.25A2.25 2.25 0 0 0 6 16.5h12M3.75 3.75h16.5M3.75 12h16.5m-16.5 4.5h16.5M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z" /></svg>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-users" class="nav-link flex items-center text-base py-3 px-6 text-slate-600 hover:bg-slate-50 hover:text-blue-600">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 0 0 2.625.372 9.337 9.337 0 0 0 4.121-.952 4.125 4.125 0 0 0-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.003c0 1.113.285 2.16.786 3.07m-1.5 0a4.5 4.5 0 0 1-6.711 0M12 12.75h.008v.008H12v-.008Z" /></svg>
+                        Manage Users
+                    </a>
+                </li>
+                <li>
+                    <a href="#" id="nav-reports" class="nav-link flex items-center text-base py-3 px-6 text-slate-600 hover:bg-slate-50 hover:text-blue-600">
+                        <svg class="w-6 h-6 mr-3" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.008v.008H12v-.008Z" /></svg>
+                        Manage Reports
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="ml-64 w-full p-8">
+        <header class="flex justify-between items-center mb-8">
+            <h2 id="page-title" class="text-3xl font-bold text-slate-800 flex items-center header-style-main">
+                <span id="header-page-name">Dashboard</span>
+            </h2>
+            <div class="flex items-center space-x-4">
+                <!-- Using a slightly more casual greeting -->
+                <span class="text-slate-600">Welcome back, Admin!</span>
+                <img src="https://placehold.co/40x40/e2e8f0/64748b?text=A" alt="Admin Profile" class="w-10 h-10 rounded-full">
+            </div>
+        </header>
+
+        <!-- DASHBOARD VIEW -->
+        <section id="page-dashboard" class="content-section">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white p-6 rounded-lg shadow flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">Total Users</p>
+                        <p id="stat-total-users" class="text-3xl font-bold text-slate-800">0</p>
+                    </div>
+                    <div class="bg-blue-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-blue-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M18 18.72a9.094 9.094 0 0 0 3.741-.479 3 3 0 0 0-4.682-2.72m-4.682 2.72a.75.75 0 0 1-.065-.921 4.805 4.805 0 0 1 3.84-2.13 4.803 4.803 0 0 1 3.84 2.13.75.75 0 0 1-.065.921A9.093 9.093 0 0 1 12 18.72m-6 0a9.093 9.093 0 0 0-3.741-.479 3 3 0 0 0-4.682 2.72a.75.75 0 0 1 .065-.921 4.805 4.805 0 0 1 3.84-2.13 4.803 4.803 0 0 1 3.84 2.13.75.75 0 0 1 .065.921A9.093 9.093 0 0 1 6 18.72m0-1.636a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0m12 0a3.75 3.75 0 1 1-7.5 0 3.75 3.75 0 0 1 7.5 0" /></svg>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">Total Vehicles</p>
+                        <p id="stat-total-vehicles" class="text-3xl font-bold text-slate-800">0</p>
+                    </div>
+                    <div class="bg-green-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-green-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 0 1-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m3 0h1.125c.621 0 1.125-.504 1.125-1.125V14.25m-17.25 4.5v-1.875a3.375 3.375 0 0 1 3.375-3.375h1.5a1.125 1.125 0 0 1 1.125 1.125v-1.5a3.375 3.375 0 0 1 3.375-3.375H9.75v1.5a.75.75 0 0 1-.75.75H5.625v1.5a3.375 3.375 0 0 0 3.375 3.375h1.5c.621 0 1.125.504 1.125 1.125v1.5a3.375 3.375 0 0 0 3.375 3.375h.375c.621 0 1.125.504 1.125 1.125v1.5a2.625 2.625 0 1 1-5.25 0v-1.5a.75.75 0 0 1 .75-.75H12a3.375 3.375 0 0 0 3.375-3.375V9.75Z" /></svg>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow flex items-center justify-between">
+                    <div>
+                        <p class="text-sm font-medium text-slate-500">Active Alerts</p>
+                        <p id="stat-active-alerts" class="text-3xl font-bold text-red-600">0</p>
+                    </div>
+                    <div class="bg-red-100 p-3 rounded-full">
+                        <svg class="w-6 h-6 text-red-600" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m-9.303 3.376c-.866 1.5.217 3.374 1.948 3.374h14.71c1.73 0 2.813-1.874 1.948-3.374L13.949 3.378c-.866-1.5-3.032-1.5-3.898 0L2.697 16.126ZM12 15.75h.008v.008H12v-.008Z" /></svg>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-2 bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-4">Recent Active Alerts</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full min-w-max text-left">
+                            <thead>
+                                <tr class="border-b bg-slate-50">
+                                    <th class="p-3 text-sm font-semibold text-slate-600">User</th>
+                                    <th class="p-3 text-sm font-semibold text-slate-600">Type</th>
+                                    <th class="p-3 text-sm font-semibold text-slate-600">Location</th>
+                                    <th class="p-3 text-sm font-semibold text-slate-600">Time</th>
+                                </tr>
+                            </thead>
+                            <tbody id="dashboard-alerts-table">
+                                <tr>
+                                    <td colspan="4" class="p-4 text-center text-slate-500">No active alerts.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow">
+                    <h3 class="text-xl font-semibold text-slate-800 mb-4">Alerts Hotspot Map</h3>
+                    <div class="bg-slate-200 rounded-lg h-80 flex items-center justify-center">
+                        <p class="text-slate-500">Map Placeholder</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- USERS VIEW -->
+        <section id="page-users" class="content-section hidden">
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-semibold text-slate-800 mb-4">All Registered Users</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-max text-left">
+                        <thead>
+                            <tr class="border-b bg-slate-50">
+                                <th class="p-3 text-sm font-semibold text-slate-600">Name</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Email</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Phone</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Vehicle</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="users-table-body">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- REPORTS VIEW -->
+        <section id="page-reports" class="content-section hidden">
+            <div class="bg-white p-6 rounded-lg shadow mb-8">
+                <h3 class="text-xl font-semibold text-slate-800 mb-4">Active Accident Reports</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-max text-left">
+                        <thead>
+                            <tr class="border-b bg-slate-50">
+                                <th class="p-3 text-sm font-semibold text-slate-600">User</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Vehicle</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Location</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Time</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="accident-reports-table">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="bg-white p-6 rounded-lg shadow">
+                <h3 class="text-xl font-semibold text-slate-800 mb-4">Active Theft Reports</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full min-w-max text-left">
+                        <thead>
+                            <tr class="border-b bg-slate-50">
+                                <th class="p-3 text-sm font-semibold text-slate-600">User</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Vehicle</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Location</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Time</th>
+                                <th class="p-3 text-sm font-semibold text-slate-600">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="theft-reports-table">
+                            </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Modal for viewing user details -->
+    <div id="user-modal" class="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 hidden z-50">
+        <div class="bg-white rounded-lg shadow-2xl w-full max-w-2xl max-h-[90vh] flex flex-col">
+            <div class="flex justify-between items-center p-5 border-b">
+                <h3 id="modal-user-name" class="text-2xl font-semibold text-slate-800">User Details</h3>
+                <button id="modal-close-btn" class="text-slate-400 hover:text-slate-600">
+                    <svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" /></svg>
+                </button>
+            </div>
+            <div class="p-6 overflow-y-auto">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                        <h4 class="text-lg font-semibold text-slate-700 mb-3">User Information</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Email</p>
+                                <p id="modal-user-email" class="text-slate-800">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Phone</p>
+                                <p id="modal-user-phone" class="text-slate-800">-</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="text-lg font-semibold text-slate-700 mb-3">Registered Vehicle</h4>
+                        <div class="space-y-2">
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">Vehicle Model</p>
+                                <p id="modal-user-vehicle-model" class="text-slate-800">-</p>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-slate-500">License Plate</p>
+                                <p id="modal-user-vehicle-plate" class="text-slate-800">-</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-6">
+                    <h4 class="text-lg font-semibold text-slate-700 mb-3">Emergency Contacts</h4>
+                    <ul id="modal-user-contacts" class="space-y-3">
+                        </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <script src="script.js"></script>
+</body>
+</html>
